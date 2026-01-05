@@ -1,0 +1,37 @@
+# Environment files
+.env
+
+# Data directories
+data/
+logs/
+
+# Log files
+*.log
+
+# Grafana provisioning secrets (if any)
+grafana/provisioning/**/*.secret
+
+# Prometheus data
+prometheus/data/
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Docker volumes (if mounted locally)
+volumes/
+
+# Keep example files
+!example.env
+!*.example

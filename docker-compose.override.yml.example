@@ -1,0 +1,43 @@
+# Docker Compose Override Example
+# Copy this file to docker-compose.override.yml to customize your local setup
+# This file is useful for development or testing custom configurations
+
+services:
+  # Example: Add custom port mappings
+  # grafana:
+  #   ports:
+  #     - "4000:3000"
+
+  # Example: Add resource limits
+  # prometheus:
+  #   deploy:
+  #     resources:
+  #       limits:
+  #         cpus: '2'
+  #         memory: 2G
+  #       reservations:
+  #         cpus: '1'
+  #         memory: 1G
+
+  # Example: Enable debug logging
+  # grafana:
+  #   environment:
+  #     - GF_LOG_LEVEL=debug
+
+  # Example: Add custom Prometheus flags
+  # prometheus:
+  #   command:
+  #     - '--config.file=/etc/prometheus/prometheus.yml'
+  #     - '--storage.tsdb.path=/prometheus'
+  #     - '--storage.tsdb.retention.time=${PROMETHEUS_RETENTION:-15d}'
+  #     - '--web.console.libraries=/usr/share/prometheus/console_libraries'
+  #     - '--web.console.templates=/usr/share/prometheus/consoles'
+  #     - '--web.enable-lifecycle'
+  #     - '--log.level=debug'
+
+  # Example: Mount custom alert rules
+  # prometheus:
+  #   volumes:
+  #     - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+  #     - ./prometheus/alert_rules.yml:/etc/prometheus/alert_rules.yml:ro
+  #     - prometheus_data:/prometheus
