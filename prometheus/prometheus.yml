@@ -38,12 +38,6 @@ scrape_configs:
         labels:
           instance: 'docker-host'
           service: 'node-exporter'
-    # Scrape host metrics including CPU, memory, disk, network, and hardware (hwmon)
-    metric_relabel_configs:
-      # Drop high-cardinality metrics if needed
-      - source_labels: [__name__]
-        regex: 'node_network_receive_bytes_total|node_network_transmit_bytes_total'
-        action: keep
 
   # cAdvisor - Container metrics
   - job_name: 'cadvisor'
@@ -52,12 +46,6 @@ scrape_configs:
         labels:
           instance: 'docker-host'
           service: 'cadvisor'
-    # Container-level metrics for all Docker containers
-    metric_relabel_configs:
-      # Keep only container metrics (filter out unnecessary system metrics)
-      - source_labels: [__name__]
-        regex: 'container.*'
-        action: keep
 
   # Docker Engine metrics (if Docker has metrics enabled)
   # Uncomment if you've enabled Docker daemon metrics
